@@ -1,0 +1,25 @@
+AVG Price = AVERAGE(car_data[Price ($)])
+AVG Price Color = IF([AVG Price Diff]>0, "Green", "Red")
+AVG Price Diff = [YTD AVG Price] - [PY AVG Price]
+Cars Sold Color = IF([Cars Sold Diff]>0, "Green", "Red")
+Cars Sold Diff = [YTD Cars Sold] - [PY Cars Sold]
+Concat MTD AVG Price = CONCATENATE("MTD AVG PRICE ", FORMAT([MTD AVG Price]/1000, "$0.00K"))
+Concat MTD Cars Sold = CONCATENATE("MTD Cars Sold ", FORMAT([MTD Cars Sold]/1000, "0.00K")) 
+Concat MTD Total Sales = CONCATENATE("MTD TOTAL SALES ", FORMAT([MTD Total Sales]/1000000, "$0.00M"))
+MTD AVG Price = TOTALMTD([AVG Price], Dates[Date])
+MTD Cars Sold = TOTALMTD([Total Cars], Dates[Date])
+MTD Total Sales = TOTALMTD([Total Sales], Dates[Date])
+PY AVG Price = CALCULATE([AVG Price], SAMEPERIODLASTYEAR(Dates[Date]))
+PY Total Sales = CALCULATE([Total Sales], SAMEPERIODLASTYEAR(Dates[Date]))
+PY Cars Sold = CALCULATE([Total Cars], SAMEPERIODLASTYEAR(Dates[Date]))
+Sales Diff = [YTD Total Sales] - [PY Total Sales]
+Sales Diff Color = IF([Sales Diff]>0, "Green", "Red")
+Total Cars = COUNT(car_data[Car_id])
+Total Sales = SUM(car_data[Price ($)])
+YOY AVG Price = [AVG Price Diff] / [PY AVG Price]
+YOY Cars Sold = [Cars Sold Diff] / [PY Cars Sold]
+YOY Total Sales = [Sales Diff] / [PY Total Sales]
+YTD AVG Price = TOTALYTD([AVG Price], Dates[Date])
+YTD Cars Sold = TOTALYTD([Total Cars], Dates[Date])
+YTD Total Sales = TOTALYTD([Total Sales], Dates[Date])
+
